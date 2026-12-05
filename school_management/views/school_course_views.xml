@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="school_course_tree_view" model="ir.ui.view">
+        <field name="name">school.course.list</field>
+        <field name="model">school.course</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="credits"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="school_course_form_view" model="ir.ui.view">
+        <field name="name">school.course.form</field>
+        <field name="model">school.course</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="credits"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="school_course_action" model="ir.actions.act_window">
+        <field name="name">Courses</field>
+        <field name="res_model">school.course</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="school_course_menu_item" name="Courses"
+              parent="school_management_menu" sequence="30"
+              action="school_course_action"/>
+</odoo>

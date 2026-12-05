@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherit the partner form view -->
+        <record id="view_partner_form_inherited" model="ir.ui.view">
+            <field name="name">res.partner.form.inherited</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/> <!-- Inherit from base view -->
+            <field name="arch" type="xml">
+                <!-- Add the 'birthdate' field after the 'category_id' field -->
+                <xpath expr="//field[@name='category_id']" position="after">
+                    <field name="birthdate"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

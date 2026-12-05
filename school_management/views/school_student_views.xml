@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. List (tree) view -->
+    <record id="school_student_tree_view" model="ir.ui.view">
+        <field name="name">school.student.tree</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="roll_number"/>
+                <field name="birthdate"/>
+                <field name="age"/>
+                <field name="teacher_id"/>
+                <field name="is_active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Form view -->
+    <record id="school_student_form_view" model="ir.ui.view">
+        <field name="name">school.student.form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form string="Student">
+                <sheet>
+                    <field name="profile_picture" widget="image" class="oe_avatar"
+                           options='{"zoom": true}'/>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <!-- readonly as soon as the student is not active -->
+                            <field name="roll_number" string="Roll Number" readonly="is_active == False"/>
+                            <field name="birthdate" string="Birth Date"/>
+                            <field name="age"/>
+                            <field name="is_underage" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="is_active"/>
+                            <field name="teacher_id"/>
+                            <field name="total_marks"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not is_underage">
+                        This student is under 18.
+                    </div>
+                    <notebook>
+                        <page string="Courses" name="courses">
+                            <field name="courses_ids" widget="many2many_tags"/>
+                        </page>
+                        <page string="Exams" name="exams">
+                            <field name="exams_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Kanban view -->
+    <record id="school_student_kanban_view" model="ir.ui.view">
+        <field name="name">school.student.kanban</field>
+        <field name="model">school.student</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="profile_picture"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="o_kanban_aside_full">
+                            <t t-if="record.profile_picture.raw_value">
+                                <field name="profile_picture" widget="background_image"
+                                       options="{'zoom': true, 'zoom_delay': 1000}"
+                                       class="d-block position-relative"/>
+                            </t>
+                        </aside>
+                        <main class="ms-2">
+                            <div>
+                                <field class="fw-bold fs-5" name="name" placeholder="Student's Name"/>
+                            </div>
+                            <field name="roll_number"/>
+                            <div>
+                                <field name="birthdate"/>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- 4. Search view -->
+    <record id="view_student_search" model="ir.ui.view">
+        <field name="name">school.student.search</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Student Name"/>
+                <field name="roll_number"/>
+                <filter string="Active" name="active_students" domain="[('is_active', '=', True)]"/>
+                <filter string="Group by Birthdate" name="group_by_birthdate"
+                        context="{'group_by': 'birthdate'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action: opens the views above -->
+    <record id="school_student_action" model="ir.actions.act_window">
+        <field name="name">School Student Action</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="search_view_id" ref="view_student_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first student</p>
+        </field>
+    </record>
+
+    <!-- Menu item linked to the action -->
+    <menuitem id="school_student_menu_item" name="School Students"
+              parent="school_student_menu"
+              action="school_student_action"/>
+</odoo>
